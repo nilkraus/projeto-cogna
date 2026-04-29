@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="API academica em PHP puro para cadastro e listagem de cursos de graduacao da Cogna.">
+  <title>Cogna Cursos | API PHP e MySQL</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Unidade 4 - Back-end com PHP</p>
+        <h1>API de Cursos da Universidade Cogna</h1>
+        <p class="hero-text">
+          Projeto academico com PHP puro, MySQL e uma interface em HTML, CSS e JavaScript para cadastrar e listar cursos de graduacao.
+        </p>
+      </div>
+      <div class="hero-panel" aria-label="Resumo da API">
+        <span class="panel-label">Endpoint principal</span>
+        <code>api/cursos.php</code>
+        <p>GET para listar cursos e POST para cadastrar novos registros.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-layout">
+    <section class="form-card" aria-labelledby="form-title">
+      <div class="section-heading">
+        <p class="eyebrow">Cadastro</p>
+        <h2 id="form-title">Novo curso</h2>
+        <p>Preencha os dados para enviar uma requisicao POST para a API.</p>
+      </div>
+
+      <form id="course-form">
+        <div class="field-group">
+          <label for="nome">Nome do curso</label>
+          <input id="nome" name="nome" type="text" placeholder="Ex: Engenharia de Software" required>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="modalidade">Modalidade</label>
+            <select id="modalidade" name="modalidade" required>
+              <option value="">Selecione</option>
+              <option value="Presencial">Presencial</option>
+              <option value="EAD">EAD</option>
+              <option value="Semipresencial">Semipresencial</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="duracao">Duracao</label>
+            <input id="duracao" name="duracao" type="text" placeholder="Ex: 4 anos" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="area">Area de conhecimento</label>
+          <input id="area" name="area" type="text" placeholder="Ex: Tecnologia" required>
+        </div>
+
+        <div class="field-group">
+          <label for="descricao">Descricao</label>
+          <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva brevemente o curso" required></textarea>
+        </div>
+
+        <button class="primary-button" type="submit">Cadastrar curso</button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="list-card" aria-labelledby="list-title">
+      <div class="list-header">
+        <div class="section-heading">
+          <p class="eyebrow">Listagem</p>
+          <h2 id="list-title">Cursos cadastrados</h2>
+          <p>Dados recuperados do banco MySQL por meio da API PHP.</p>
+        </div>
+        <button class="secondary-button" id="reload-button" type="button">Atualizar</button>
+      </div>
+
+      <div class="status-bar" id="status-bar">Carregando cursos...</div>
+      <div class="courses-grid" id="courses-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Projeto ficticio para estudo de PHP, MySQL, APIs, JavaScript e Git.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
